@@ -1,0 +1,99 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f0f2f5;
+    color: #1c1e21;
+    min-height: 100vh;
+}
+
+a { color: #1877f2; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Nav */
+nav {
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+nav .brand { font-size: 1.4rem; font-weight: 700; color: #1877f2; }
+nav .nav-links { display: flex; gap: 1rem; align-items: center; font-size: .9rem; }
+
+/* Layout */
+.container { max-width: 680px; margin: 2rem auto; padding: 0 1rem; }
+
+/* Card */
+.card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.1);
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+/* Forms */
+.form-group { margin-bottom: 1rem; }
+label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: .3rem; color: #606770; }
+input[type=text], input[type=email], input[type=password], textarea {
+    width: 100%;
+    padding: .65rem .8rem;
+    border: 1px solid #ccd0d5;
+    border-radius: 6px;
+    font-size: .95rem;
+    font-family: inherit;
+    transition: border-color .15s;
+}
+input:focus, textarea:focus { outline: none; border-color: #1877f2; box-shadow: 0 0 0 2px rgba(24,119,242,.2); }
+textarea { resize: vertical; }
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: .55rem 1.2rem;
+    border: none;
+    border-radius: 6px;
+    font-size: .9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s, opacity .15s;
+}
+.btn-primary { background: #1877f2; color: #fff; }
+.btn-primary:hover { background: #166fe5; }
+.btn-danger { background: #fa3e3e; color: #fff; font-size: .8rem; padding: .3rem .7rem; }
+.btn-danger:hover { background: #e03535; }
+.btn-block { width: 100%; text-align: center; }
+
+/* Post */
+.post-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: .6rem; }
+.post-author { font-weight: 700; font-size: .95rem; }
+.post-meta { font-size: .8rem; color: #65676b; }
+.post-content { line-height: 1.5; }
+
+/* Auth pages */
+.auth-wrap { max-width: 420px; margin: 4rem auto; padding: 0 1rem; }
+.auth-wrap h1 { text-align: center; margin-bottom: 1.5rem; font-size: 2rem; color: #1877f2; }
+.auth-wrap .card { padding: 2rem; }
+.auth-footer { text-align: center; margin-top: 1rem; font-size: .9rem; color: #606770; }
+
+/* Messages */
+.messages { list-style: none; margin-bottom: 1rem; }
+.messages li {
+    padding: .6rem 1rem;
+    border-radius: 6px;
+    margin-bottom: .5rem;
+    font-size: .9rem;
+}
+.messages .error { background: #fde8e8; color: #c0392b; }
+.messages .success { background: #e8f5e9; color: #27ae60; }
+
+/* Profile */
+.profile-header { text-align: center; padding: 1.5rem; }
+.profile-header h2 { font-size: 1.5rem; margin-bottom: .3rem; }
+.profile-header .post-count { color: #65676b; font-size: .9rem; }

@@ -1,0 +1,27 @@
+{% extends 'social/base.html' %}
+{% block title %}Log In – MiniSocial{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <h1>MiniSocial</h1>
+  <div class="card">
+    <h2 style="margin-bottom:1.2rem;font-size:1.1rem;">Log in to your account</h2>
+    <form method="post">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-group">
+          {{ field.label_tag }}
+          {{ field }}
+          {% if field.errors %}
+            <p style="color:#c0392b;font-size:.82rem;margin-top:.3rem;">{{ field.errors|join:", " }}</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+      {% if form.non_field_errors %}
+        <p style="color:#c0392b;font-size:.85rem;margin-bottom:.8rem;">{{ form.non_field_errors|join:", " }}</p>
+      {% endif %}
+      <button type="submit" class="btn btn-primary btn-block">Log in</button>
+    </form>
+  </div>
+  <p class="auth-footer">Don't have an account? <a href="{% url 'signup' %}">Sign up</a></p>
+</div>
+{% endblock %}

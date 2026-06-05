@@ -1,0 +1,41 @@
+{% extends 'social/base.html' %}
+{% block title %}Feed – MiniSocial{% endblock %}
+{% block content %}
+<div class="container">
+
+  <!-- Compose box -->
+  <div class="card">
+    <form method="post" action="{% url 'create_post' %}">
+      {% csrf_token %}
+      <div class="form-group" style="margin-bottom:.8rem;">
+        {{ form.content }}
+      </div>
+      <button type="submit" class="btn btn-primary">Post</button>
+    </form>
+  </div>
+
+  <!-- Posts -->
+  {% for post in posts %}
+    <div class="card">
+      <div class="post-header">
+        <div>
+          <a class="post-author" href="{% url 'profile' post.author.username %}">{{ post.author.username }}</a>
+          <span class="post-meta" style="margin-left:.5rem;">{{ post.created_at|timesince }} ago</span>
+        </div>
+        {% if post.author == request.user %}
+          <form method="post" action="{% url 'delete_post' post.pk %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Delete</button>
+          </form>
+        {% endif %}
+      </div>
+      <p class="post-content">{{ post.content }}</p>
+    </div>
+  {% empty %}
+    <div class="card" style="text-align:center;color:#65676b;">
+      No posts yet. Be the first to post!
+    </div>
+  {% endfor %}
+
+</div>
+{% endblock %}
